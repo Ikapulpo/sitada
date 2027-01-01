@@ -9,11 +9,11 @@ export const reservationSchema = z.object({
     .string()
     .min(10, '電話番号は10桁以上で入力してください')
     .regex(/^[0-9-]+$/, '電話番号は数字とハイフンのみで入力してください'),
-  dateOfBirth: z.string().min(1, '生年月日を入力してください'),
+  dateOfBirth: z.iso.date('生年月日を入力してください'),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER'], {
     message: '性別を選択してください',
   }),
-  appointmentDate: z.string().min(1, '予約日を選択してください'),
+  appointmentDate: z.iso.date('予約日を選択してください'),
   appointmentTime: z.string().min(1, '予約時間を選択してください'),
   department: z.enum(['INTERNAL_MEDICINE', 'SURGERY', 'PEDIATRICS', 'GENERAL'], {
     message: '診療科を選択してください',
@@ -50,7 +50,7 @@ export const patientSchema = z.object({
     .string()
     .min(10, '電話番号は10桁以上で入力してください')
     .regex(/^[0-9-]+$/, '電話番号は数字とハイフンのみで入力してください'),
-  dateOfBirth: z.string().min(1, '生年月日を入力してください'),
+  dateOfBirth: z.iso.date('生年月日を入力してください'),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER']),
   address: z.string().optional(),
   postalCode: z.string().optional(),

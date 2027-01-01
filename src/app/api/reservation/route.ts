@@ -64,6 +64,17 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Reservation error:', error)
 
+    // request.json() が本文を読めないとき（空・壊れた JSON）
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: '送信内容を読み取れませんでした',
+        },
+        { status: 400 }
+      )
+    }
+
     if (error instanceof Error && error.name === 'ZodError') {
       return NextResponse.json(
         {
